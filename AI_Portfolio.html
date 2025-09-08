@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inga Mpokela - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            overflow-x: hidden;
+        }
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1f2937 0%, #0d1117 100%);
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .project-card, .skill-pill, .certificate-card, .contact-link {
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+        }
+        .project-card, .certificate-card, .cv-section {
+            background-color: rgba(31, 41, 55, 0.8);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .project-card:hover, .certificate-card:hover {
+            transform: translateY(-10px) rotate(1deg) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            background-color: rgba(37, 51, 68, 0.9);
+            border-color: #4a90e2;
+        }
+        .skill-pill {
+            background-color: rgba(26, 32, 44, 0.7);
+            border: 1px solid rgba(45, 55, 72, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        .skill-pill:hover {
+            transform: translateY(-2px) scale(1.05);
+            background-color: #2d3748;
+            border-color: #4a5568;
+        }
+        .contact-link:hover {
+            transform: translateY(-4px);
+            color: #63b3ed;
+        }
+        .contact-link {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .animated-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .content-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .content-section.active {
+            display: block;
+            opacity: 1;
+        }
+        .nav-link.active {
+            color: #4a90e2;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Particles.js Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header & Navigation -->
+    <header class="p-6 sticky top-0 z-50 backdrop-blur-sm bg-black bg-opacity-30">
+        <nav class="container flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-white tracking-wide nav-link" data-section="hero">Inga Mpokela</a>
+            <div class="space-x-6">
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link active" data-section="hero">Home</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link" data-section="about">About</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link" data-section="cv-section">CV</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link" data-section="projects">Projects</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link" data-section="skills">Skills</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link" data-section="certificates">Certificates</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors duration-300 nav-link" data-section="contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="hero" class="text-center py-24 md:py-32 animated-section content-section active">
+            <div class="mx-auto mb-6">
+                <img src="uploaded:image_5420bf.jpg-52a987f0-fa2e-4d05-9c9b-4a4a3df62a66" alt="Profile Picture" class="w-36 h-36 rounded-full border-4 border-blue-500 shadow-xl mx-auto">
+            </div>
+            <h1 class="text-6xl md:text-7xl font-bold text-white leading-tight">
+                Aspiring <span class="text-cyan-400">AI/ML Engineer</span>
+            </h1>
+            <p class="mt-4 text-xl text-gray-400">Building intelligent systems for a smarter future</p>
+            <p class="mt-2 text-md text-gray-500">Gqeberha, South Africa</p>
+            
+            <div class="mt-8 flex justify-center items-center gap-4">
+                <span class="bg-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg">
+                    Available for Employment
+                </span>
+                <a href="#" class="bg-gray-700 text-gray-200 text-sm font-semibold px-4 py-2 rounded-full shadow-lg hover:bg-gray-600 transition-colors duration-300 nav-link" data-section="cv-section">
+                    View CV
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 animated-section content-section hidden">
+            <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700 max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center mb-6">About</h2>
+                <p class="text-lg text-gray-400 leading-relaxed text-center">
+                    Hello! I'm Inga Mpokela, an aspiring AI/ML Engineer based in Gqeberha, South Africa, with a passion for building intelligent and impactful systems. My journey in technology is driven by a curiosity to explore how artificial intelligence can solve real-world problems and enhance human capabilities. I'm currently enrolled in an IT Support Learnership and have hands-on experience from an AI Bootcamp, complemented by a strong foundation in management studies. I bring a blend of technical knowledge and customer-facing experience, having worked as a Sales Ambassador at TymeBank. Passionate about technology and problem-solving, I am seeking opportunities to grow in the IT and AI space, where I can contribute to innovative solutions while continuing to develop my skills in technical support, AI integration, and digital services.
+                </p>
+            </div>
+        </section>
+        
+        <!-- CV Section -->
+        <section id="cv-section" class="py-16 animated-section content-section hidden">
+            <div class="cv-section p-8 max-w-4xl mx-auto space-y-8">
+                <h2 class="text-4xl font-bold text-white text-center">Curriculum Vitae</h2>
+                
+                <!-- Personal Details -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Personal Details</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><strong>Age:</strong> 29</li>
+                        <li><strong>Location:</strong> Despatch, Eastern Cape</li>
+                        <li><strong>Languages:</strong> English, Xhosa, Zulu</li>
+                        <li><strong>Drivers Licence:</strong> No</li>
+                        <li><strong>Online Presence:</strong>
+                            <ul class="list-disc list-inside ml-4 mt-1">
+                                <li><a href="https://www.linkedin.com/in/inga-mpokela-38389701" target="_blank" class="text-blue-400 hover:underline">LinkedIn</a></li>
+                                <li><a href="https://github.com/9025-hue" target="_blank" class="text-blue-400 hover:underline">GitHub</a></li>
+                                <li><a href="https://ingampokela2.netlify.app/" target="_blank" class="text-blue-400 hover:underline">Portfolio</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Technical Proficiencies -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Technical Proficiencies</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>IT Support & Troubleshooting (hardware, software, networks)</li>
+                        <li>Microsoft Office Suite (Word, Excel, PowerPoint, Outlook)</li>
+                        <li>Web Development: HTML, CSS, JavaScript, React</li>
+                        <li>Remote Support Tools</li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Education</h3>
+                    <ul class="text-gray-400 space-y-4">
+                        <li>
+                            <p><strong>IT Support & Cloud Computing Programme</strong></p>
+                            <p>CAPACITI (2025 – Present)</p>
+                        </li>
+                        <li>
+                            <p><strong>Management (Incomplete)</strong></p>
+                            <p>Nelson Mandela University (2020)</p>
+                        </li>
+                        <li>
+                            <p><strong>National Senior Certificate (Matric)</strong></p>
+                            <p>Loyiso High School (2009 – 2013)</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Work Experience -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Work Experience</h3>
+                    <ul class="text-gray-400 space-y-4">
+                        <li>
+                            <p><strong>IT Support Specialist</strong> – CAPACITI (Apprenticeship)</p>
+                            <p class="text-sm text-gray-500">May 2025 – Present | Port Elizabeth, Eastern Cape</p>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>Providing end-user support, troubleshooting hardware, software, and networking issues.</li>
+                                <li>Assisting in system administration and IT support functions in a professional environment.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p><strong>Salesperson</strong> – TymeBank (Contract)</p>
+                            <p class="text-sm text-gray-500">May 2021 – Sep 2021 | Despatch, Eastern Cape</p>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>Promoted and sold banking products to customers, meeting monthly sales targets.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Achievements and Key Projects -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Achievements and Key Projects</h3>
+                    <ul class="text-gray-400 space-y-4">
+                        <li>
+                            <p><strong>Personal Portfolio Website</strong></p>
+                            <p>Designed and deployed a personal portfolio website showcasing technical skills, projects, and certifications.</p>
+                            <p><a href="https://ingampokela2.netlify.app/" target="_blank" class="text-blue-400 hover:underline">https://ingampokela2.netlify.app/</a></p>
+                        </li>
+                        <li>
+                            <p><strong>GitHub Projects</strong></p>
+                            <p>Developed and published multiple projects, including web applications and IT practice exercises, demonstrating proficiency in HTML, CSS, JavaScript, and React.</p>
+                            <p><a href="https://github.com/9025-hue" target="_blank" class="text-blue-400 hover:underline">https://github.com/9025-hue</a></p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 animated-section content-section hidden">
+            <h2 class="text-4xl font-bold text-white text-center mb-10">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Intelligent Resume Generator -->
+                <div class="project-card p-6">
+                    <h3 class="text-xl font-bold text-white">Intelligent Resume Generator</h3>
+                    <p class="text-gray-400 mt-2">An AI-powered application that generates tailored resume content from user input.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Python</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">NLP</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Generative AI</span>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <a href="https://9025-hue.github.io/resume-generator-app/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">
+                            Live Demo →
+                        </a>
+                        <a href="https://github.com/9025-hue/resume-generator-app" target="_blank" class="text-gray-500 hover:text-white transition-colors duration-200">
+                            GitHub →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NovaAI -->
+                <div class="project-card p-6">
+                    <h3 class="text-xl font-bold text-white">NovaAI</h3>
+                    <p class="text-gray-400 mt-2">A conversational AI chatbot designed for engaging and dynamic user interactions.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Generative AI</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">AI Integration</span>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <a href="https://cdn.botpress.cloud/webchat/v2.5/shareable.html?configUrl=https://files.bpcontent.cloud/2025/05/16/08/20250516084401-4W1TGM2T.json" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">
+                            Live Demo →
+                        </a>
+                        <a href="https://github.com/9025-hue/botpress-ai-chatbot" target="_blank" class="text-gray-500 hover:text-white transition-colors duration-200">
+                            GitHub →
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mental Wellness AI -->
+                <div class="project-card p-6">
+                    <h3 class="text-xl font-bold text-white">Mental Wellness AI</h3>
+                    <p class="text-gray-400 mt-2">An AI-powered tool offering support and resources for mental well-being.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">NLP</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Python</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Generative AI</span>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <a href="https://mental-wellness-ai.netlify.app" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">
+                            Live Demo →
+                        </a>
+                        <a href="https://github.com/9025-hue/mental-wellness-app-updated" target="_blank" class="text-gray-500 hover:text-white transition-colors duration-200">
+                            GitHub →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- New projects start here -->
+                <div class="project-card p-6">
+                    <h3 class="text-xl font-bold text-white">NLP-powered Chatbot</h3>
+                    <p class="text-gray-400 mt-2">A conversational AI that assists users with customer service inquiries using a custom-trained natural language model.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">NLP</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">AI</span>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <a href="./chatbot.html" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card p-6">
+                    <h3 class="text-xl font-bold text-white">Image Recognition API</h3>
+                    <p class="text-gray-400 mt-2">Developed a robust image recognition API capable of classifying objects in real-time with high accuracy.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Computer Vision</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Machine Learning</span>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <a href="./image-recognition.html" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card p-6">
+                    <h3 class="text-xl font-bold text-white">Fraud Detection System</h3>
+                    <p class="text-gray-400 mt-2">Created a machine learning model to detect fraudulent transactions in financial data, significantly reducing false positives.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Machine Learning</span>
+                        <span class="skill-pill px-3 py-1 rounded-full text-gray-300">Data Analysis</span>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <a href="./fraud-detection.html" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 animated-section content-section hidden">
+            <h2 class="text-4xl font-bold text-white text-center mb-10">Skills</h2>
+            <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-4">
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Python</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Machine Learning</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Deep Learning</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Natural Language Processing (NLP)</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">TensorFlow</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">PyTorch</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Generative AI</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Data Analysis</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Cloud Platforms (AWS/GCP/Azure)</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">API Development</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">Git & Version Control</span>
+                <span class="skill-pill text-gray-300 px-4 py-2 rounded-full">HTML/CSS/JavaScript</span>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-16 animated-section content-section hidden">
+            <h2 class="text-4xl font-bold text-white text-center mb-10">Certificates</h2>
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="certificate-card p-6">
+                    <h3 class="text-xl font-semibold text-white">Operating Systems and You: Becoming a Power User</h3>
+                    <p class="text-gray-400 text-sm">Google & Coursera | Issued Sep 4, 2025</p>
+                </div>
+                <div class="certificate-card p-6">
+                    <h3 class="text-xl font-semibold text-white">The Bits and Bytes of Computer Networking</h3>
+                    <p class="text-400 text-sm">Google & Coursera | Issued Sep 4, 2025</p>
+                </div>
+                <div class="certificate-card p-6">
+                    <h3 class="text-xl font-semibold text-white">System Administration and IT Infrastructure Services</h3>
+                    <p class="text-gray-400 text-sm">Google & Coursera | Issued Sep 4, 2025</p>
+                </div>
+                <div class="certificate-card p-6">
+                    <h3 class="text-xl font-semibold text-white">IT Security: Defense against the digital dark arts</h3>
+                    <p class="text-gray-400 text-sm">Google & Coursera | Issued Sep 4, 2025</p>
+                </div>
+                <div class="certificate-card p-6">
+                    <h3 class="text-xl font-semibold text-white">Accelerate Your Job Search with AI</h3>
+                    <p class="text-gray-400 text-sm">Google & Coursera | Issued Aug 13, 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 animated-section content-section hidden">
+            <h2 class="text-4xl font-bold text-white text-center mb-10">Get in Touch</h2>
+            <p class="text-lg text-gray-400 text-center mb-8">
+                I'm always open to collaborating on exciting projects or discussing new opportunities. Feel free to reach out!
+            </p>
+            <div class="max-w-xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6 mt-8">
+                    <a href="mailto:mpokelainga@gmail.com" class="contact-link text-lg flex items-center gap-2 text-white hover:text-cyan-400 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Email
+                    </a>
+                    <a href="https://www.linkedin.com/in/inga-mpokela-383897201/" target="_blank" class="contact-link text-lg flex items-center gap-2 text-white hover:text-cyan-400 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/9025-hue" target="_blank" class="contact-link text-lg flex items-center gap-2 text-white hover:text-cyan-400 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.26c3.27-.35 6.74-1.65 6.74-7.31A5.4 5.4 0 0 0 18 6.46a2.35 2.35 0 0 0-.25-1.93s-1.8-1.5-4.88 1.4c-1.46-.4-3.37-.4-4.88 0C6.26 3.03 4.46 4.5 4.46 4.5A2.35 2.35 0 0 0 4.2 6.46a5.4 5.4 0 0 0-1.74 5.26c0 5.66 3.47 6.96 6.74 7.31A4.8 4.8 0 0 0 10 22v-4a.48.48 0 0 1 .48-.52h2a.48.48 0 0 1 .52.52zM12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.16 6.84 9.5a.6.6 0 0 0 .74-.48c0-.4 0-1.6 0-2.4l-.15-.65c-3.14.7-3.8-1.5-3.8-1.5a.9.9 0 0 1-.58-.8A1.94 1.94 0 0 0 5 15.2c-1.5-.9-1.5-2.2-.5-3.2a1.43 1.43 0 0 1 .25-.33c1.78-.5 2.4-1.8 2.4-1.8.8-.5 1.7-.8 2.7-.8.9 0 1.9.3 2.7.8 0 0 .62 1.3 2.4 1.8a1.43 1.43 0 0 1 .25.33c1 1 1 2.3-.5 3.2-.8.5-1.5.8-1.9 1.1a1.2 1.2 0 0 1-.3.26c-.3.06-.6.1-.9.1-.5 0-1-.1-1.5-.3a.5.5 0 0 1-.1-.3c-.02-.1-.03-.2-.03-.3z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700 mt-8">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-400 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" class="w-full bg-gray-900 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Full Name" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-400 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full bg-gray-900 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Email Address" required>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-400 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" class="w-full bg-gray-900 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="The reason for your message" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-400 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="6" class="w-full bg-gray-900 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your message..." required></textarea>
+                        </div>
+                        <div class="flex justify-center">
+                            <button type="submit" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                Send
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-6 text-gray-500 text-sm">
+        © 2025 Inga Mpokela. All rights reserved.
+    </footer>
+
+    <script>
+        // Particles.js configuration
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": { "value": "#4a90e2" },
+                "shape": {
+                    "type": "circle",
+                    "stroke": { "width": 0, "color": "#000000" },
+                    "polygon": { "nb_sides": 5 }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": { "enable": false }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": { "enable": false }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#4a90e2",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": { "enable": false, "rotateX": 600, "rotateY": 1200 }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": { "opacity": 1 }
+                    },
+                    "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 },
+                    "repulse": { "distance": 200, "duration": 0.4 },
+                    "push": { "particles_nb": 4 },
+                    "remove": { "particles_nb": 2 }
+                }
+            },
+            "retina_detect": true
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            const observedElements = new Map();
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            function showSection(sectionId) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                const targetSection = document.getElementById(sectionId);
+                const targetNavLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    observer.observe(targetSection);
+                }
+                if (targetNavLink) {
+                    targetNavLink.classList.add('active');
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const sectionId = link.getAttribute('data-section');
+                    if (sectionId) {
+                        showSection(sectionId);
+                    }
+                });
+            });
+
+            const form = document.getElementById('contact-form');
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                const mailtoLink = `mailto:mpokelainga@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+                
+                window.location.href = mailtoLink;
+            });
+
+            showSection('hero');
+        });
+    </script>
+</body>
+</html>
